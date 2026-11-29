@@ -24,6 +24,16 @@ export const CATEGORIES: Category[] = [
 // TODO: replace titles, youtubeUrl and durations with the real videos.
 export const STORIES: Story[] = [
   {
+    id: "DgSg8-KSaUO",
+    publishedAt: "2026-11-28",
+    thumbnail: "/images/stories/DgSg8-KSaUO.webp",
+    title: "Mamma, You Deserve a Break Too",
+    kicker: "Story with Pratibha · For Mammas",
+    category: "moms",   // still a guess, see the open question in your workflow
+    language: "English",
+    instagramUrl: `${IG_KIDS}/DgSg8-KSaUO/`,
+  },
+  {
     id: "DgPyl6NJ70O",
     publishedAt: "2026-11-27",
     thumbnail: "/images/stories/DgPyl6NJ70O.webp",
