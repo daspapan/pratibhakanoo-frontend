@@ -24,6 +24,26 @@ export const CATEGORIES: Category[] = [
 // TODO: replace titles, youtubeUrl and durations with the real videos.
 export const STORIES: Story[] = [
   {
+    id: "DgaFT2TpkY3",
+    publishedAt: "2026-12-01",
+    thumbnail: "/images/stories/DgaFT2TpkY3.webp",
+    title: "Kuckle Learns to Try Again",
+    kicker: "Kuckle's Adventures · Episode 8",
+    category: "moral",
+    language: "English",
+    instagramUrl: `${IG_KIDS}/DgaFT2TpkY3/`,
+  },
+  {
+    id: "DgXkMuNoKkv",
+    publishedAt: "2026-11-30",
+    thumbnail: "/images/stories/DgXkMuNoKkv.webp",
+    title: "My Baby's Favourite Bedtime Book",
+    kicker: "Baby Book Picks · It's Time to Say Good Night",
+    category: "moms",   // still a guess
+    language: "English",
+    instagramUrl: `${IG_KIDS}/DgXkMuNoKkv/`,
+  },
+  {
     id: "DgSg8-KSaUO",
     publishedAt: "2026-11-28",
     thumbnail: "/images/stories/DgSg8-KSaUO.webp",
