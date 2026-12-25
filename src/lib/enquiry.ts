@@ -69,10 +69,22 @@ export async function sendEnquiry(e: Enquiry, token: string, botcheck: string): 
         botcheck,
       }),
     });
-    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    const text = await res.text();
+    let data: { ok?: boolean; error?: string } = {};
+    try {
+      data = JSON.parse(text);
+    } catch {
+      // Not JSON: usually a Google sign-in or error page (wrong URL, or access not set to "Anyone").
+      console.error("Enquiry form: Apps Script did not return JSON. HTTP", res.status, text.slice(0, 200));
+      return { ok: false, reason: "error" };
+    }
     if (data.ok) return { ok: true };
+    // "server" = the script threw: see Apps Script > Executions. "invalid" = a field failed validation.
+    console.error("Enquiry form: Apps Script replied", data);
     return { ok: false, reason: data.error === "human-check" ? "human-check" : "error" };
-  } catch {
+  } catch (err) {
+    // Network or CORS failure: usually the deployment isn't public ("Who has access: Anyone").
+    console.error("Enquiry form: request failed", err);
     return { ok: false, reason: "error" };
   }
 }
