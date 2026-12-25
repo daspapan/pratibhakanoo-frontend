@@ -4,7 +4,7 @@ import StoriesSection from "@/components/StoriesSection";
 import Audiences from "@/components/Audiences";
 import Benefits from "@/components/Benefits";
 import AboutCard from "@/components/AboutCard";
-import BookingSection from "@/components/BookingSection";
+import EnquirySection from "@/components/EnquirySection";
 import Footer from "@/components/Footer";
 import MiniPlayer from "@/components/MiniPlayer";
 import BottomNav from "@/components/BottomNav";
@@ -35,7 +35,7 @@ export default function HomePage() {
                 image: "https://www.pratibhakanoo.com/images/pratibha-portrait.webp",
                 jobTitle: "Storyteller, Writer, Anchor and Dramatist",
                 description:
-                  "Storyteller for kids in English and Hindi, spoken word artist, trained actor and certified child educator based in Bhubaneswar.",
+                  "Storyteller who tells dramatic stories with expressions and voices to children up to 8, in English and Hindi. Spoken word artist, trained actor and certified child educator based in Bhubaneswar, raising confident communicators through storytelling workshops and sessions.",
                 address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" },
                 knowsLanguage: ["en", "hi"],
                 sameAs: [
@@ -52,7 +52,7 @@ export default function HomePage() {
                 provider: { "@id": "https://www.pratibhakanoo.com/#pratibha" },
                 areaServed: [{ "@type": "City", name: "Bhubaneswar" }, { "@type": "Country", name: "India" }],
                 audience: { "@type": "Audience", audienceType: "Parents, schools, housing societies" },
-                availableChannel: { "@type": "ServiceChannel", serviceUrl: "https://www.pratibhakanoo.com/#book" },
+                availableChannel: { "@type": "ServiceChannel", serviceUrl: "https://www.pratibhakanoo.com/#enquiry" },
               },
             ],
           }),
@@ -65,7 +65,7 @@ export default function HomePage() {
         <Audiences />
         <Benefits />
         <AboutCard />
-        <BookingSection />
+        <EnquirySection />
       </main>
       <Footer />
       <MiniPlayer />

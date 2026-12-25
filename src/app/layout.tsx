@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.pratibhakanoo.com"),
   title: "Story with Pratibha · Stories & rhymes for kids",
   description:
-    "Bedtime stories, rhymes and moral tales for kids in English and Hindi, told by Pratibha Kanoo. Book a storytelling session for birthdays, schools or online.",
+    "Dramatic bedtime stories, rhymes and moral tales for kids up to 8, in English and Hindi, told by storyteller Pratibha Kanoo. Book a storytelling session or workshop for birthdays, schools, societies or online.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: {

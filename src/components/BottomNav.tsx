@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { BookIcon, CalendarIcon, HomeIcon, MusicIcon } from "./Icons";
+import { BookIcon, HomeIcon, MailIcon, MusicIcon } from "./Icons";
 
-const SECTIONS = ["top", "stories", "audiences", "book"] as const;
+const SECTIONS = ["top", "stories", "audiences", "enquiry"] as const;
 type SectionId = (typeof SECTIONS)[number];
 
 /** Thumb-reach navigation on phones; highlights the section in view. */
@@ -31,7 +31,7 @@ export default function BottomNav() {
     { id: "top", label: t.nav.home, Icon: HomeIcon },
     { id: "stories", label: t.nav.stories, Icon: BookIcon },
     { id: "audiences", label: t.nav.sessions, Icon: MusicIcon },
-    { id: "book", label: t.nav.book, Icon: CalendarIcon },
+    { id: "enquiry", label: t.nav.enquire, Icon: MailIcon },
   ];
 
   return (

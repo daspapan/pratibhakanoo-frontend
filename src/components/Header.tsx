@@ -27,7 +27,7 @@ export default function Header() {
     { href: "#stories", label: t.nav.stories },
     { href: "#audiences", label: t.audiences.cta },
     { href: "#about", label: t.about.title },
-    { href: "#book", label: t.nav.book },
+    { href: "#enquiry", label: t.nav.enquire },
   ];
 
   return (

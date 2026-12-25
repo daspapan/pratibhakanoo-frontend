@@ -25,21 +25,4 @@ export interface Story {
   instagramUrl?: string;
 }
 
-export type SessionTypeId = "birthday" | "school" | "society" | "online";
-
 export type AudienceId = "parents" | "schools" | "societies";
-
-export interface SessionType {
-  id: SessionTypeId;
-  durationMin: number;
-}
-
-export interface BookingRequest {
-  sessionType: SessionTypeId;
-  /** ISO date, yyyy-mm-dd */
-  date: string;
-  /** 24h time, HH:mm */
-  time: string;
-  name: string;
-  email: string;
-}

@@ -66,10 +66,10 @@ export default function Hero() {
             {t.hero.play}
           </button>
           <a
-            href="#book"
+            href="#enquiry"
             className="flex min-h-[54px] flex-1 items-center justify-center rounded-[18px] border-2 border-ink bg-white text-lg font-bold no-underline transition-transform hover:-translate-y-0.5"
           >
-            {t.hero.book}
+            {t.hero.enquire}
           </a>
         </div>
       </div>

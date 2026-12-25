@@ -15,12 +15,12 @@ export default function AboutCard() {
           <span aria-hidden className="absolute -right-10 -top-10 h-40 w-40 animate-float rounded-full bg-brand/30 blur-2xl" />
 
           <div className="relative flex items-center gap-4 md:w-56 md:flex-none md:flex-col md:items-start">
-            <div className="relative h-[72px] w-[72px] flex-none overflow-hidden rounded-full bg-ink-soft ring-4 ring-sun/60 md:h-40 md:w-40">
+            <div className="relative h-24 w-24 flex-none overflow-hidden rounded-full bg-ink-soft ring-4 ring-sun/60 md:h-44 md:w-44">
               <SmartImage
                 src="/images/pratibha-portrait.webp"
-                alt="Pratibha Kanoo"
+                alt="Pratibha Kanoo, storyteller"
                 fill
-                sizes="(min-width: 768px) 160px, 72px"
+                sizes="(min-width: 768px) 176px, 96px"
                 className="object-cover"
                 fallbackClassName="bg-ink-soft text-cream"
               />

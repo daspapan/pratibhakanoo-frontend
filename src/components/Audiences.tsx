@@ -27,7 +27,7 @@ export default function Audiences() {
           return (
             <Reveal key={a.id} delay={i * 120} className="w-[78%] flex-none snap-start md:w-auto">
               <a
-                href="#book"
+                href="#enquiry"
                 className={`group flex h-full flex-col overflow-hidden rounded-[26px] no-underline transition-transform duration-300 hover:-translate-y-1.5 ${a.tone}`}
               >
                 <div className="relative h-40 overflow-hidden">
