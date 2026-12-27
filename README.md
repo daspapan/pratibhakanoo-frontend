@@ -1,3 +1,5 @@
+> **December 2026:** the site uses the Kuckle Pond design with the Story Club, bookshelf, checkout, order tracking and an admin order screen. Start with [docs/website-redesign.md](docs/website-redesign.md).
+
 # Story with Pratibha · website
 
 Mobile-first site for **pratibhakanoo.com**, built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.

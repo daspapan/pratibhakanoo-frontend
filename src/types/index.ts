@@ -25,4 +25,3 @@ export interface Story {
   instagramUrl?: string;
 }
 
-export type AudienceId = "parents" | "schools" | "societies";

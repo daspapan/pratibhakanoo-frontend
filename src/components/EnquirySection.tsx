@@ -13,7 +13,6 @@ import {
   whatsappLink,
   type EnquiryTopic,
 } from "@/lib/enquiry";
-import { MusicIcon } from "./Icons";
 import Reveal from "./Reveal";
 
 type Status = "idle" | "sending" | "error" | "not-configured" | "human-check";
@@ -47,9 +46,8 @@ function loadTurnstile(): Promise<TurnstileApi> {
   });
 }
 
-const input =
-  "min-h-12 rounded-xl border-2 border-line bg-white px-3.5 text-base font-medium text-ink outline-none focus:border-brand";
-const label = "flex flex-col gap-1.5 text-sm font-bold text-ink-soft";
+const input = "field";
+const label = "field-label";
 
 export default function EnquirySection() {
   const { t, lang } = useLanguage();
@@ -138,19 +136,18 @@ export default function EnquirySection() {
           : "";
 
   return (
-    <section id="enquiry" className="relative px-5 pt-10">
+    <section id="enquiry" className="relative border-t-[3px] border-line bg-leaf">
       {/* Old links to /#book (YouTube descriptions etc.) land here. */}
       <span id="book" aria-hidden className="absolute -top-20" />
-
-      <Reveal>
-        <h2 className="flex items-center gap-2 text-[26px] font-extrabold md:text-3xl">
-          <MusicIcon size={26} className="animate-float text-brand" />
-          {t.enquiry.title}
-        </h2>
-        <p className="pt-2 text-base leading-relaxed text-ink-soft md:max-w-2xl">{t.enquiry.body}</p>
+      <div className="mx-auto flex max-w-6xl flex-wrap gap-10 px-5 py-16 md:px-6">
+      <Reveal className="min-w-0 flex-[1_1_300px]">
+        <h2 className="text-4xl font-extrabold">{t.enquiry.title}</h2>
+        <p className="pt-2 text-lg leading-relaxed">{t.enquiry.body}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/kuckle/kuckle-walk.webp" alt="" className="mt-6 hidden w-44 animate-bob md:block" />
       </Reveal>
 
-      <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4 md:max-w-2xl">
+      <form onSubmit={handleSubmit} className="flex min-w-0 flex-[1_1_480px] flex-col gap-4 rounded-[28px] bg-white p-6">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={label}>
             {t.enquiry.name}
@@ -233,13 +230,13 @@ export default function EnquirySection() {
         <button
           type="submit"
           disabled={status === "sending" || waitingForCheck}
-          className="min-h-[54px] rounded-[18px] bg-brand text-lg font-bold text-white transition-transform hover:bg-brand-dark active:scale-[0.98] disabled:opacity-60"
+          className="btn btn-green min-h-[54px] text-lg disabled:opacity-60"
         >
           {status === "sending" ? t.enquiry.sending : waitingForCheck ? t.enquiry.checking : t.enquiry.send}
         </button>
 
         {errorText && (
-          <p role="alert" className="animate-pop-in text-center font-semibold text-brand">
+          <p role="alert" className="animate-pop-in text-center font-bold text-[#9A2418]">
             {errorText} <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
           </p>
         )}
@@ -255,6 +252,7 @@ export default function EnquirySection() {
           </a>
         )}
       </form>
+      </div>
     </section>
   );
 }

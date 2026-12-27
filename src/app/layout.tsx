@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { PlayerProvider } from "@/context/PlayerContext";
+import { CartProvider } from "@/context/CartContext";
 // Baloo 2 covers both Latin and Devanagari, so English and Hindi match.
 // Self-hosted from npm: no build-time call to Google Fonts.
 import "@fontsource-variable/baloo-2";
+// Nunito for body text: rounded and very readable. Baloo 2 stays for headings.
+import "@fontsource-variable/nunito";
 import "./globals.css";
 import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.pratibhakanoo.com"),
-  title: "Story with Pratibha · Stories & rhymes for kids",
+  title: "Story with Pratibha · Kuckle rhymes, bedtime stories & the Story Club",
   description:
-    "Dramatic bedtime stories, rhymes and moral tales for kids up to 8, in English and Hindi, told by storyteller Pratibha Kanoo. Book a storytelling session or workshop for birthdays, schools, societies or online.",
+    "Sing-along Kuckle rhymes and voiced bedtime stories for kids aged 1 to 8, in English and Hindi, by former primary school principal Pratibha Kanoo. Join the Bedtime Story Club, pre-order 30 Kuckle Rhymes, or book a storytelling session.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: {
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fff7ec",
+  themeColor: "#DFF3FF",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="flex min-h-screen flex-col">
         <Script src="https://www.googletagmanager.com/gtag/js?id=GTM-PSP6CWL3" strategy="afterInteractive" />
         <Script id="ga4" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
@@ -42,7 +45,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           gtag('config', 'GTM-PSP6CWL3');`}
         </Script>
         <LanguageProvider>
-          <PlayerProvider>{children}</PlayerProvider>
+          <PlayerProvider>
+            <CartProvider>{children}</CartProvider>
+          </PlayerProvider>
         </LanguageProvider>
       </body>
     </html>

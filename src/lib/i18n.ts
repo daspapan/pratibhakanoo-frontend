@@ -1,4 +1,4 @@
-import type { AudienceId, CategoryId, Lang } from "@/types";
+import type { CategoryId, Lang } from "@/types";
 import type { EnquiryTopic } from "./enquiry";
 
 /**
@@ -8,15 +8,6 @@ import type { EnquiryTopic } from "./enquiry";
 const en = {
   brand: "Story with Pratibha",
   menu: { open: "Open menu", close: "Close menu", language: "Language" },
-  nav: { home: "Home", stories: "Stories", rhymes: "Rhymes", sessions: "Sessions", enquire: "Enquire" },
-  hero: {
-    eyebrow: "Stories & rhymes for kids up to 8 · English + हिंदी",
-    title: "Once upon a time, every single night.",
-    body: "Dramatic stories full of expressions and voices that help your child imagine, listen and speak with confidence. Told by Pratibha, a storyteller, trained actor and certified child educator.",
-    play: "Play tonight's story",
-    enquire: "Send an enquiry",
-    photoAlt: "Pratibha smiling with her microphone",
-  },
   categories: {
     all: "All",
     bedtime: "Bedtime",
@@ -35,40 +26,6 @@ const en = {
     next: "Next page",
     page: "Page",
     pageOf: "Page {page} of {total} · swipe for more",
-  },
-  audiences: {
-    title: "Stories for every circle",
-    body: "Whether it's one child at bedtime or a hall full of families, every session is built around the listeners.",
-    cta: "Plan a session",
-    items: {
-      parents: {
-        title: "For parents",
-        body: "Bedtime stories, rhymes and birthday story parties that build imagination and vocabulary.",
-      },
-      schools: {
-        title: "For schools",
-        body: "Classroom and library sessions that tie stories to values, language and listening skills.",
-      },
-      societies: {
-        title: "For societies",
-        body: "Festival evenings and weekend story circles that bring kids and families together.",
-      },
-    } satisfies Record<AudienceId, { title: string; body: string }>,
-  },
-  benefits: {
-    title: "Why parents press play",
-    items: [
-      { title: "Sparks imagination", body: "Voices and sounds that paint pictures." },
-      { title: "Confident communicators", body: "New words, and the courage to use them, in English and Hindi." },
-      { title: "Calm bedtimes", body: "Soft pacing to wind down." },
-      { title: "Good values", body: "Fables with a gentle moral." },
-    ],
-  },
-  about: {
-    title: "Hi, I'm Pratibha",
-    subtitle: "Mom · Storyteller · Raising confident communicators",
-    body: "I tell dramatic stories, with expressions and voices, to children up to 8 years old. Books, stories and imagination are my world. I used to perform on stage, and now my favourite audience is a little one at bedtime. I write and voice every story myself, and I run storytelling workshops and collaborations too.",
-    badges: ["Storyteller", "Trained actor", "Certified child educator", "Workshops & collabs", "Bhubaneswar"],
   },
   enquiry: {
     title: "Send an enquiry",
@@ -109,15 +66,6 @@ export type Dictionary = typeof en;
 const hi: Dictionary = {
   brand: "कहानी प्रतिभा के साथ",
   menu: { open: "मेन्यू खोलें", close: "मेन्यू बंद करें", language: "भाषा" },
-  nav: { home: "होम", stories: "कहानियाँ", rhymes: "कविताएँ", sessions: "सत्र", enquire: "संपर्क" },
-  hero: {
-    eyebrow: "8 साल तक के बच्चों के लिए कहानियाँ और कविताएँ · English + हिंदी",
-    title: "एक था ज़माना… हर रात एक नई कहानी।",
-    body: "हाव-भाव और अलग-अलग आवाज़ों से भरी नाटकीय कहानियाँ, जो बच्चों की कल्पना जगाएँ और उन्हें सुनना और आत्मविश्वास से बोलना सिखाएँ। कहानीकार, प्रशिक्षित अभिनेत्री और प्रमाणित बाल शिक्षिका प्रतिभा की आवाज़ में।",
-    play: "आज की कहानी सुनें",
-    enquire: "पूछताछ भेजें",
-    photoAlt: "माइक के साथ मुस्कुराती प्रतिभा",
-  },
   categories: {
     all: "सभी",
     bedtime: "सोने से पहले",
@@ -136,40 +84,6 @@ const hi: Dictionary = {
     next: "अगला पेज",
     page: "पेज",
     pageOf: "पेज {page} / {total} · और देखने के लिए स्वाइप करें",
-  },
-  audiences: {
-    title: "हर समूह के लिए कहानियाँ",
-    body: "सोने से पहले एक बच्चा हो या परिवारों से भरा हॉल, हर सत्र श्रोताओं के हिसाब से बनाया जाता है।",
-    cta: "सत्र की योजना बनाएँ",
-    items: {
-      parents: {
-        title: "माता-पिता के लिए",
-        body: "सोने से पहले की कहानियाँ, कविताएँ और जन्मदिन पर कहानी पार्टी, जो कल्पना और शब्दावली बढ़ाएँ।",
-      },
-      schools: {
-        title: "स्कूलों के लिए",
-        body: "कक्षा और लाइब्रेरी सत्र जो कहानियों को संस्कार, भाषा और सुनने की कला से जोड़ें।",
-      },
-      societies: {
-        title: "सोसाइटी के लिए",
-        body: "त्योहार की शामें और वीकेंड कहानी मंडली, जो बच्चों और परिवारों को साथ लाएँ।",
-      },
-    },
-  },
-  benefits: {
-    title: "माता-पिता क्यों पसंद करते हैं",
-    items: [
-      { title: "कल्पना को पंख", body: "आवाज़ें जो तस्वीरें बना दें।" },
-      { title: "आत्मविश्वास से बोलना", body: "नए शब्द, और उन्हें बोलने का हौसला, अंग्रेज़ी और हिंदी में।" },
-      { title: "सुकून भरी रात", body: "धीमी, शांत कहानियाँ।" },
-      { title: "अच्छे संस्कार", body: "सीख देने वाली कथाएँ।" },
-    ],
-  },
-  about: {
-    title: "नमस्ते, मैं प्रतिभा हूँ",
-    subtitle: "माँ · कहानीकार · आत्मविश्वासी वक्ता तैयार करती हूँ",
-    body: "मैं 8 साल तक के बच्चों को हाव-भाव और अलग-अलग आवाज़ों के साथ नाटकीय कहानियाँ सुनाती हूँ। किताबें, कहानियाँ और कल्पना ही मेरी दुनिया हैं। पहले मैं मंच पर अभिनय करती थी, अब मेरे सबसे प्यारे श्रोता सोने से पहले के नन्हे बच्चे हैं। हर कहानी मैं खुद लिखती और सुनाती हूँ, और कहानी वर्कशॉप व कोलैब भी करती हूँ।",
-    badges: ["कहानीकार", "प्रशिक्षित अभिनेत्री", "प्रमाणित बाल शिक्षिका", "वर्कशॉप और कोलैब", "भुवनेश्वर"],
   },
   enquiry: {
     title: "पूछताछ भेजें",

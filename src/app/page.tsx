@@ -1,13 +1,16 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import StoriesSection from "@/components/StoriesSection";
-import Audiences from "@/components/Audiences";
-import Benefits from "@/components/Benefits";
-import AboutCard from "@/components/AboutCard";
+import SiteHeader from "@/components/SiteHeader";
+import Hero from "@/components/home/Hero";
+import ClubPlans from "@/components/home/ClubPlans";
+import Bookshelf from "@/components/home/Bookshelf";
+import Reels from "@/components/home/Reels";
+import Testimonials from "@/components/home/Testimonials";
+import TrackOrder from "@/components/TrackOrder";
+import StoriesShelf from "@/components/home/StoriesShelf";
+import AboutPratibha from "@/components/home/AboutPratibha";
 import EnquirySection from "@/components/EnquirySection";
 import Footer from "@/components/Footer";
 import MiniPlayer from "@/components/MiniPlayer";
-import BottomNav from "@/components/BottomNav";
+import { BOOKS } from "@/data/books";
 
 export default function HomePage() {
   return (
@@ -33,7 +36,7 @@ export default function HomePage() {
                 name: "Pratibha Kanoo",
                 url: "https://www.pratibhakanoo.com/",
                 image: "https://www.pratibhakanoo.com/images/pratibha-portrait.webp",
-                jobTitle: "Storyteller, Writer, Anchor and Dramatist",
+                jobTitle: "Children's author, storyteller and voice artist",
                 description:
                   "Storyteller who tells dramatic stories with expressions and voices to children up to 8, in English and Hindi. Spoken word artist, trained actor and certified child educator based in Bhubaneswar, raising confident communicators through storytelling workshops and sessions.",
                 address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" },
@@ -45,6 +48,25 @@ export default function HomePage() {
                   "https://www.facebook.com/pratibhakanoo",
                 ],
               },
+              ...BOOKS.map((b) => ({
+                "@type": "Book",
+                name: b.title,
+                author: { "@id": "https://www.pratibhakanoo.com/#pratibha" },
+                illustrator: { "@type": "Person", name: "Papan Das" },
+                isbn: b.isbn,
+                numberOfPages: b.pages,
+                bookFormat: "https://schema.org/Paperback",
+                inLanguage: "en",
+                typicalAgeRange: b.ages,
+                offers: {
+                  "@type": "Offer",
+                  price: b.price,
+                  priceCurrency: "INR",
+                  availability:
+                    b.status === "preorder" ? "https://schema.org/PreOrder" : b.status === "available" ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                  url: "https://www.pratibhakanoo.com/books/",
+                },
+              })),
               {
                 "@type": "Service",
                 name: "Storytelling sessions for kids",
@@ -58,18 +80,20 @@ export default function HomePage() {
           }),
         }}
       />
-      <Header />
-      <main className="mx-auto max-w-5xl pb-10">
+      <SiteHeader />
+      <main className="overflow-x-hidden">
         <Hero />
-        <StoriesSection />
-        <Audiences />
-        <Benefits />
-        <AboutCard />
+        <ClubPlans />
+        <Bookshelf />
+        <Reels />
+        <Testimonials />
+        <TrackOrder />
+        <StoriesShelf />
+        <AboutPratibha />
         <EnquirySection />
       </main>
       <Footer />
       <MiniPlayer />
-      <BottomNav />
     </>
   );
 }

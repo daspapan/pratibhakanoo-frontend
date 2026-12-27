@@ -2,11 +2,14 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { dictionaries, type Dictionary } from "@/lib/i18n";
+import { copy, type Copy } from "@/lib/copy";
 import type { Lang } from "@/types";
 
 interface LanguageState {
   lang: Lang;
   t: Dictionary;
+  /** Copy for the Kuckle Pond pages */
+  c: Copy;
   setLang: (lang: Lang) => void;
 }
 
@@ -40,7 +43,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, t: dictionaries[lang], setLang }}>
+    <LanguageContext.Provider value={{ lang, t: dictionaries[lang], c: copy[lang], setLang }}>
       {children}
     </LanguageContext.Provider>
   );
